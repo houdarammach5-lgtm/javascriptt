@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>La classe Student</h1>
+<script>
+    class Student {
+        constructor(name, age, grades){
+            this.name = name;
+            this.age = age;
+            this.grades = grades;
+        }
+
+        addGrade(grade){
+            this.grades.push(grade);
+        }
+
+        getAverageGrade() {
+            if (this.grades.length === 0) return 0;
+            let total = this.grades.reduce((a, b) => a + b, 0);
+            return total / this.grades.length;
+        }
+    }
+
+    let Etudiants = [
+        new Student("houda", 19, [19,17,18]),
+        new Student("sara", 19, [19,17,18]),
+        new Student("amine", 19, [19,17,18])
+    ];
+
+    for (let i = 0; i < Etudiants.length; i++){
+        let s = Etudiants[i];
+        console.log(`La moyenne de ${s.name} : ${s.getAverageGrade().toFixed(2)}`);
+    }
+
+    let total = 0;
+    for (let i = 0; i < Etudiants.length; i++) {
+        total += Etudiants[i].getAverageGrade();
+    }
+    let moyenneGenerale = total / Etudiants.length;
+    console.log(`\n---- Moyenne générale : ${moyenneGenerale.toFixed(2)} ----`);
+
+    let amine = Etudiants.find(s => s.name.toLowerCase() === "amine");
+    if(amine){
+        console.log(`Étudiant trouvé : ${amine.name}, Moyenne : ${amine.getAverageGrade().toFixed(2)}`);
+    } else {
+        console.log("Étudiant 'Amine' non trouvé");
+    }
+
+    let notefiltrer = Etudiants.filter(s => s.getAverageGrade() >= 12);
+    notefiltrer.forEach(s => {
+        console.log(`${s.name} : ${s.getAverageGrade().toFixed(2)}`);
+    });
+
+    Etudiants.sort(function(a, b){
+        return b.getAverageGrade() - a.getAverageGrade();
+    });
+    for (let i = 0; i < Etudiants.length; i++){
+        console.log(`${Etudiants[i].name} : ${Etudiants[i].getAverageGrade().toFixed(2)}`);
+    }
+</script>
+</body>
+</html>

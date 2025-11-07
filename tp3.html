@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<script>
+    //1.
+        class Product {
+            constructor(name, price, category) {
+                this.name = name;
+                this.price = price;
+                this.category = category;
+            }
+        }
+
+        class Store {
+            constructor() {
+                this.inventory = [];
+            }
+
+            addProduct(product) {
+                this.inventory.push(product);
+            }
+
+            filterByCategory(category) {
+                return this.inventory.filter(product => product.category === category);
+            }
+
+            calculateTotalInventoryValue() {
+                return this.inventory.reduce((total, product) => total + product.price, 0);
+            }
+
+            displayInventory() {
+                console.log("=== Inventaire ===");
+                this.inventory.forEach(product => {
+                    console.log(`${product.name} — ${product.category} — ${product.price} dh`);
+                });
+            }
+
+            searchByName(name) {
+                const lowerName = name.toLowerCase();
+                return this.inventory.filter(product => product.name.toLowerCase().includes(lowerName));
+            }
+
+            filterByPrice(min, max) {
+                return this.inventory.filter(product => product.price >= min && product.price <= max);
+            }
+
+            mostExpensiveProduct() {
+                if (this.inventory.length === 0) return null;
+                return this.inventory.reduce((maxProduct, product) => 
+                    product.price > maxProduct.price ? product : maxProduct
+                );
+            }
+
+            averagePrice() {
+                if (this.inventory.length === 0) return 0;
+                return this.calculateTotalInventoryValue() / this.inventory.length;
+            }
+        }
+
+        const store = new Store();
+
+        store.addProduct(new Product("Ordinateur portable", 1200, "e"));
+        store.addProduct(new Product("Casque audio", 150, "e"));
+        store.addProduct(new Product("Chaise de bureau", 85, "l"));
+        store.addProduct(new Product("Lampe de table", 40, "l"));
+        store.addProduct(new Product("Smartphone", 900, "e"));
+
+        store.displayInventory();
+        console.log("\nProduits Électronique :", store.filterByCategory("e"));
+        console.log("\nRecherche 'ordinateur' :", store.searchByName("ordinateur"));
+        console.log("\nProduits entre 50 et 100 dh :", store.filterByPrice(50, 100));
+        console.log("\nProduit le plus cher :", store.mostExpensiveProduct());
+        console.log("\nPrix moyen des produits :", store.averagePrice().toFixed(2), "dh");
+        console.log("\nValeur totale de l'inventaire :", store.calculateTotalInventoryValue(), "dh");
+    </script>
+    
+</body>
+</html>

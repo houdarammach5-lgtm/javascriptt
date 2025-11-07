@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //1
+    const monthlySales = [1200, 1500, 1700, 1300, 2100, 800, 900, 1800, 1900, 2500, 2300, 1600];
+    function calculateTotalSales(sales){
+                var total=0
+                for (let i=0 ;i<sales.length;i++){
+                var total =total+sales[i]
+        }
+return total
+    }
+    console.log(calculateTotalSales(monthlySales));
+   //2 
+function calculateAverageSales(sales){
+    let total=calculateTotalSales(sales);
+    let moyenne=total/sales.length;
+    console.log(`la moyenne est ${moyenne.toFixed(2)}`)
+    return moyenne
+    }
+    calculateAverageSales(monthlySales)
+    //3
+    function findBestMonth(sales){
+let maxsales =Math.max(...sales)
+let indexe=sales.indexOf(maxsales)
+return indexe+1;
+    }
+    console.log(`des meilleures ventes est ${findBestMonth(monthlySales)}` );
+//4
+function filterLowMonths(sales, threshold){
+let threshold=[]
+
+}
+
+    </script>
+</body>
+</html>
